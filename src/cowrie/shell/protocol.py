@@ -9,8 +9,6 @@ import socket
 import sys
 import time
 import traceback
-from typing import ClassVar
-
 from twisted.conch import recvline
 from twisted.conch.insults import insults
 from twisted.internet import error
@@ -27,7 +25,7 @@ class HoneyPotBaseProtocol(insults.TerminalProtocol, TimeoutMixin):
     Base protocol for interactive and non-interactive use
     """
 
-    commands: ClassVar = {}
+    commands = {}
     for c in cowrie.commands.__all__:
         try:
             module = __import__(
